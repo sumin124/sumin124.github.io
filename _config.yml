@@ -43,7 +43,7 @@ publications:
     authors: [Sumin Ha, Jun Hyeong Kim, Yinhua Piao, Changyun Cho, Sun Kim]
     equal_contributors: [Sumin Ha, Jun Hyeong Kim]
     type: conference
-    label: "EMNLP Findings"
+    label: "EMNLP"
     venue: "Findings of the Association for Computational Linguistics: EMNLP 2025"
     date: "2025-11"
     url: "https://aclanthology.org/2025.findings-emnlp.1174/"
