@@ -9,17 +9,19 @@ Jekyll로 만든 GitHub Pages용 연구 프로필입니다. 게시 주소는 htt
 ## 프로필과 논문 목록
 
 - `_config.yml` → `profile`의 `bio`에 소개를 적습니다. 사진 파일을 저장소에 올리고 `photo`에 `/profile.jpg` 같은 경로, `photo_alt`에 사진 설명을 추가합니다.
-- 대표 논문은 `_config.yml`의 `publications`에 화면에 표시할 순서대로 추가합니다. 처음에는 `publications: []`를 아래 형식으로 바꿉니다.
+- 논문은 `_config.yml`의 `publications`에 추가합니다. `date`는 따옴표로 감싼 ISO 형식(`YYYY-MM-DD` 또는 `YYYY-MM`)을 사용합니다. 목록은 날짜 기준 최신순으로 표시됩니다.
 - Google Scholar와 GitHub 링크는 `_config.yml`에서 관리합니다.
 
 ```yaml
 publications:
   - title: "논문 제목"
-    authors: "저자 이름"
-    venue: "저널 또는 학회"
-    year: 2026
+    authors: [Sumin Ha, "공동 저자"]
+    equal_contributors: [Sumin Ha, "공동 저자"] # 공동 기여 표기가 있는 경우 추가
+    type: journal # journal, conference, report
+    label: "저널·학회의 짧은 이름 또는 Tech Report"
+    venue: "저널·학회의 전체 이름"
+    date: "2026-01-31"
     url: "https://doi.org/실제-DOI"
-    code: "https://github.com/계정/저장소"
 ```
 
 ## 블로그 글 추가

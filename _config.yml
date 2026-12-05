@@ -31,7 +31,30 @@ profile:
   bio: ""
   photo: ""
   photo_alt: ""
-publications: []
+publications:
+  - title: "EXAONE Path 2.5: Pathology Foundation Model with Multi-Omics Alignment"
+    authors: [Juseung Yun, Sunwoo Yu, Sumin Ha, Jonghyun Kim, Janghyeon Lee, Jongseong Jang, Soonyoung Lee]
+    type: report
+    label: "Tech Report"
+    venue: "arXiv:2512.14019"
+    date: "2025-12-16"
+    url: "https://arxiv.org/abs/2512.14019"
+  - title: "MV-CLAM: Multi-View Molecular Interpretation with Cross-Modal Projection via Language Model"
+    authors: [Sumin Ha, Jun Hyeong Kim, Yinhua Piao, Changyun Cho, Sun Kim]
+    equal_contributors: [Sumin Ha, Jun Hyeong Kim]
+    type: conference
+    label: "EMNLP Findings"
+    venue: "Findings of the Association for Computational Linguistics: EMNLP 2025"
+    date: "2025-11"
+    url: "https://aclanthology.org/2025.findings-emnlp.1174/"
+  - title: "Fate-tox: fragment attention transformer for E(3)-equivariant multi-organ toxicity prediction"
+    authors: [Sumin Ha, Dongmin Bang, Sun Kim]
+    equal_contributors: [Sumin Ha, Dongmin Bang]
+    type: journal
+    label: "J. Cheminform."
+    venue: "Journal of Cheminformatics"
+    date: "2025-05-14"
+    url: "https://link.springer.com/article/10.1186/s13321-025-01012-5"
 
 # Blog topics
 topics:

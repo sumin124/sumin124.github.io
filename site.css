@@ -245,3 +245,63 @@ main:has(> .profile-layout) + .site-footer .link-group {
     gap: 2.25rem;
   }
 }
+
+.publication-row {
+  display: grid;
+  grid-template-columns: 10.5rem minmax(0, 1fr);
+  align-items: start;
+  gap: 0.55rem 1.35rem;
+  padding-block: 1.2rem;
+}
+
+.publication-badge {
+  justify-self: start;
+  padding: 0.2rem 0.6rem;
+  border-radius: 0.28rem;
+  color: var(--accent);
+  background: var(--tint);
+  font-size: 0.875rem;
+  font-weight: 650;
+}
+
+.publication-badge-report {
+  background: transparent;
+  box-shadow: inset 0 0 0 1px var(--line);
+  color: var(--muted);
+}
+
+.publication-badge time {
+  display: inline;
+  color: inherit;
+  font-size: inherit;
+}
+
+.publication-details .row-title {
+  font: 600 clamp(1.08rem, 2vw, 1.25rem)/1.4 var(--sans);
+}
+
+.publication-details .row-title a {
+  color: var(--ink);
+  text-decoration-color: var(--line);
+}
+
+.publication-details .row-title a:hover {
+  color: var(--accent);
+  text-decoration-color: currentColor;
+}
+
+.publication-details strong {
+  color: var(--ink);
+}
+
+.publication-note {
+  margin-top: 0.85rem;
+  color: var(--muted);
+  font-size: 0.875rem;
+}
+
+@media (max-width: 36rem) {
+  .publication-row {
+    grid-template-columns: 1fr;
+  }
+}
