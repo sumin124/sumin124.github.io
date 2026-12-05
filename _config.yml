@@ -25,6 +25,9 @@ defaults:
 
 # Profile and selected publications
 profile:
+  position: "AI Research Scientist, Pharmacist"
+  affiliation: "LG AI Research"
+  email: "suminqw124@gmail.com"
   bio: ""
   photo: ""
   photo_alt: ""
