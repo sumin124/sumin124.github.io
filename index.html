@@ -1,12 +1,36 @@
-<!doctype html>
-<html lang="en">
-<head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Sumin Ha</title>
-  <style>body { margin: 10vh auto 0; padding: 0 1.5rem; max-width: 52rem; background: #f9faf7; color: #222a25; } h1 { font: 400 clamp(2.75rem, 8vw, 5.5rem)/1.1 Georgia, serif; }</style>
-</head>
-<body>
-  <main><h1>Sumin Ha</h1></main>
-</body>
-</html>
+---
+layout: default
+section: home
+---
+<header class="hero">
+  <div>
+    <h1>{{ site.title | escape }}</h1>
+    <div class="link-group">
+      <a href="{{ site.scholar_url | escape }}">Google Scholar</a>
+      <a href="{{ site.github_url | escape }}">GitHub</a>
+    </div>
+    {% assign profile = site.profile %}
+    {% if profile.bio and profile.bio != empty %}
+      <div class="profile-bio">{{ profile.bio | markdownify }}</div>
+    {% endif %}
+  </div>
+  {% if profile.photo and profile.photo != empty %}
+    <img class="profile-image" src="{{ profile.photo | relative_url }}" alt="{{ profile.photo_alt | escape }}">
+  {% endif %}
+</header>
+
+<section class="home-section" aria-labelledby="pub-title">
+  <div class="section-heading">
+    <h2 id="pub-title">Publications</h2>
+    <a href="{{ '/publications/' | relative_url }}">View publications</a>
+  </div>
+  <p>Selected papers and links to published work.</p>
+</section>
+
+<section class="home-section" aria-labelledby="blog-title">
+  <div class="section-heading">
+    <h2 id="blog-title">Research blog</h2>
+    <a href="{{ '/blog/' | relative_url }}">Browse blog</a>
+  </div>
+  {% include topic-list.html %}
+</section>

@@ -1,0 +1,30 @@
+---
+layout: default
+title: PAPERS
+permalink: /blog/papers/
+---
+<header class="page-heading">
+  <a class="back" href="{{ '/blog/' | relative_url }}">Back to blog</a>
+  <h1>PAPERS</h1>
+</header>
+<section class="archive-section" aria-labelledby="paper-topics">
+  <h2 id="paper-topics">Topics</h2>
+  <ul class="rows">
+    {% for topic in site.topics %}
+      {% if topic.slug != 'dot' %}
+        {% assign path = '/blog/' | append: topic.slug | append: '/' %}
+        <li class="row">
+          <a class="row-title" href="{{ path | relative_url }}">{{ topic.title | escape }}</a>
+          {% if topic.description %}<p>{{ topic.description | escape }}</p>{% endif %}
+        </li>
+      {% endif %}
+    {% endfor %}
+  </ul>
+</section>
+<section class="archive-section" aria-labelledby="recent-papers">
+  <h2 id="recent-papers">Recent paper notes</h2>
+  {% assign foundation_notes = site.posts | where_exp: 'post', "post.tags contains 'single-cell-foundation-models'" %}
+  {% assign perturbation_notes = site.posts | where_exp: 'post', "post.tags contains 'perturbation'" %}
+  {% assign notes = foundation_notes | concat: perturbation_notes | uniq | sort: 'date' | reverse %}
+  {% include post-list.html posts=notes %}
+</section>

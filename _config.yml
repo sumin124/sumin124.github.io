@@ -1,0 +1,42 @@
+title: Sumin Ha
+description: "Research profile and paper notes by Sumin Ha."
+url: https://sumin124.github.io
+baseurl: ""
+timezone: Asia/Seoul
+scholar_url: "https://scholar.google.com/citations?user=FX7f4qcAAAAJ"
+github_url: "https://github.com/sumin124"
+permalink: /blog/:year/:month/:day/:title/
+markdown: kramdown
+includes_dir: .
+exclude:
+  - README.md
+  - Gemfile
+  - Gemfile.lock
+  - paper-note-template.md
+  - topic-list.html
+  - post-list.html
+defaults:
+  - scope:
+      path: ""
+      type: posts
+    values:
+      layout: default
+      kind: post
+
+# Profile and selected publications
+profile:
+  bio: ""
+  photo: ""
+  photo_alt: ""
+publications: []
+
+# Blog topics
+topics:
+  - slug: dot
+    title: DOT
+  - slug: single-cell-foundation-models
+    title: Single-cell foundation models
+    description: Papers on learning representations of single cells.
+  - slug: perturbation
+    title: Perturbation research
+    description: Papers on modeling and predicting cellular responses to perturbations.

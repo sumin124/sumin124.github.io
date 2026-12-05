@@ -1,0 +1,16 @@
+---
+layout: default
+title: Blog
+permalink: /blog/
+---
+<header class="page-heading">
+  <h1>Research blog</h1>
+</header>
+<section class="archive-section" aria-labelledby="topics-title">
+  <h2 id="topics-title">Topics</h2>
+  {% include topic-list.html %}
+</section>
+<section class="archive-section" aria-labelledby="recent-title">
+  <h2 id="recent-title">Recent posts</h2>
+  {% include post-list.html posts=site.posts %}
+</section>

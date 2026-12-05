@@ -1,0 +1,13 @@
+{% if include.posts.size > 0 %}
+  <ul class="rows">
+    {% for post in include.posts %}
+      <li class="row">
+        <time datetime="{{ post.date | date_to_xmlschema }}">{{ post.date | date: "%b %-d, %Y" }}</time>
+        <a class="row-title" href="{{ post.url | relative_url }}">{{ post.title | escape }}</a>
+        {% if post.description %}<p>{{ post.description | escape }}</p>{% endif %}
+      </li>
+    {% endfor %}
+  </ul>
+{% else %}
+  <p class="empty">No posts published yet.</p>
+{% endif %}
