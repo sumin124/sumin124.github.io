@@ -1,15 +1,10 @@
 <ul class="rows topics">
   <li class="row">
-    <a class="row-title" href="{{ '/blog/dot/' | relative_url }}">DOT</a>
-  </li>
-  <li class="row">
     <a class="row-title" href="{{ '/blog/papers/' | relative_url }}">PAPERS</a>
     <ul class="topic-links">
       {% for topic in site.topics %}
-        {% if topic.slug != 'dot' %}
-          {% assign path = '/blog/' | append: topic.slug | append: '/' %}
-          <li><a href="{{ path | relative_url }}">{{ topic.title | escape }}</a></li>
-        {% endif %}
+        {% assign path = '/blog/' | append: topic.slug | append: '/' %}
+        <li><a href="{{ path | relative_url }}">{{ topic.title | escape }}</a></li>
       {% endfor %}
     </ul>
   </li>

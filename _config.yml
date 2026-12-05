@@ -32,8 +32,6 @@ publications: []
 
 # Blog topics
 topics:
-  - slug: dot
-    title: DOT
   - slug: single-cell-foundation-models
     title: Single-cell foundation models
     description: Papers on learning representations of single cells.
