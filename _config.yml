@@ -39,6 +39,23 @@ publications:
     venue: "arXiv:2512.14019"
     date: "2025-12-16"
     url: "https://arxiv.org/abs/2512.14019"
+    research:
+      id: exaone-path-25
+      name: EXAONE Path 2.5
+      summary: >-
+        EXAONE Path 2.5 learns pathology-slide representations by aligning whole-slide images with gene expression, genetic variation, copy-number variation, and DNA methylation.
+        In the technical report, it performed comparably to leading models on the 80-task Patho-Bench benchmark while using less pretraining data.
+      figure:
+        number: 1
+        file: /exaone-path-25-figure-1.svg
+        width: 1052
+        height: 505
+        alt: "Overview of how whole-slide images, bulk RNA sequencing, SNPs, copy-number variants, and DNA methylation are aligned."
+        caption: "Whole-slide images and four molecular data types are aligned during training."
+        credit: "Yun et al., 2025"
+        source: "https://arxiv.org/html/2512.14019v1#S1.F1"
+        license: "CC BY-NC-ND 4.0"
+        license_url: "https://creativecommons.org/licenses/by-nc-nd/4.0/"
   - title: "MV-CLAM: Multi-View Molecular Interpretation with Cross-Modal Projection via Language Model"
     authors: [Sumin Ha, Jun Hyeong Kim, Yinhua Piao, Changyun Cho, Sun Kim]
     equal_contributors: [Sumin Ha, Jun Hyeong Kim]
@@ -47,6 +64,23 @@ publications:
     venue: "Findings of the Association for Computational Linguistics: EMNLP 2025"
     date: "2025-11"
     url: "https://aclanthology.org/2025.findings-emnlp.1174/"
+    research:
+      id: mv-clam
+      name: MV-CLAM
+      summary: >-
+        MV-CLAM uses a multi-query transformer to map 2D molecular graphs and 3D conformers into a shared language space, with SMILES as additional input for captioning.
+        On PubChem324k, it improved retrieval in both directions and generated stronger molecular captions than the baselines evaluated in the paper.
+      figure:
+        number: 2
+        file: /mv-clam-figure-2.png
+        width: 1536
+        height: 410
+        alt: "Three panels compare contrastive retrieval, single-view Q-Former captioning, and the multi-view MV-CLAM framework."
+        caption: "MV-CLAM combines separate 2D and 3D query tokens into a shared molecular representation."
+        credit: "Ha et al., © 2025 Association for Computational Linguistics. Figure extracted from the published PDF."
+        source: "https://aclanthology.org/2025.findings-emnlp.1174.pdf#page=2"
+        license: "CC BY 4.0"
+        license_url: "https://creativecommons.org/licenses/by/4.0/"
   - title: "Fate-tox: fragment attention transformer for E(3)-equivariant multi-organ toxicity prediction"
     authors: [Sumin Ha, Dongmin Bang, Sun Kim]
     equal_contributors: [Sumin Ha, Dongmin Bang]
@@ -55,6 +89,23 @@ publications:
     venue: "Journal of Cheminformatics"
     date: "2025-05-14"
     url: "https://link.springer.com/article/10.1186/s13321-025-01012-5"
+    research:
+      id: fate-tox
+      name: Fate-tox
+      summary: >-
+        Fate-tox combines atom-level and fragment-level graphs with 2D structure and 3D geometry to predict multiple toxicity endpoints.
+        It improved performance on the toxicity benchmarks in the paper, and attention maps highlighted candidate substructures for follow-up analysis.
+      figure:
+        number: 2
+        file: /fate-tox-figure-2.png
+        width: 1597
+        height: 842
+        alt: "Parallel atom-level and fragment-level branches process molecular structure and geometry before combining their features for toxicity prediction."
+        caption: "The model combines atom and fragment embeddings with a molecular fingerprint to predict toxicity."
+        credit: "Ha, Bang and Kim, © The Author(s) 2025"
+        source: "https://link.springer.com/article/10.1186/s13321-025-01012-5/figures/2"
+        license: "CC BY 4.0"
+        license_url: "https://creativecommons.org/licenses/by/4.0/"
 
 # Blog topics
 topics:

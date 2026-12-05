@@ -1,0 +1,39 @@
+---
+layout: default
+title: Research
+section: research
+permalink: /research/
+---
+<header class="page-heading">
+  <h1>Research</h1>
+  <p><a href="{{ '/publications/' | relative_url }}">View publications</a></p>
+</header>
+
+{% assign publications = site.publications | sort: 'date' | reverse %}
+{% for paper in publications %}
+  {% if paper.research %}
+    {% assign detail = paper.research %}
+    {% assign figure = detail.figure %}
+    <article class="research-paper" id="{{ detail.id | escape }}">
+      <span class="publication-badge{% if paper.type == 'report' %} publication-badge-report{% endif %}">
+        {{ paper.label | escape }} <time datetime="{{ paper.date | escape }}">{{ paper.date | slice: 0, 4 }}</time>
+      </span>
+      <h2>{{ paper.title | escape }}</h2>
+      <p class="research-summary"><strong>TL;DR</strong> {{ detail.summary | escape }}</p>
+      <p><a href="{{ paper.url | escape }}">{% if paper.type == 'report' %}Read the technical report{% else %}Read the published paper{% endif %}</a></p>
+
+      <figure class="research-figure">
+        {% assign figure_url = figure.file | relative_url %}
+        <a href="{{ figure_url }}" aria-label="Open {{ detail.name | escape }} Figure {{ figure.number }} at full size">
+          <img src="{{ figure_url }}" width="{{ figure.width }}" height="{{ figure.height }}" alt="{{ figure.alt | escape }}" loading="lazy" decoding="async">
+        </a>
+        <figcaption>
+          <strong>Figure {{ figure.number }}.</strong> {{ figure.caption | escape }}
+          <span class="research-figure-credit">
+            {{ figure.credit | escape }} · <a href="{{ figure.source | escape }}">Source figure</a> · <a href="{{ figure.license_url | escape }}">{{ figure.license | escape }}</a>
+          </span>
+        </figcaption>
+      </figure>
+    </article>
+  {% endif %}
+{% endfor %}
