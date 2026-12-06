@@ -92,10 +92,43 @@ Nadig & Replogle 행은 원문에서 세포주별로 표시한 네 항목의 반
       </g>
     </g>
   </svg>
-  <figcaption><small><strong>Pearson Δ 비교.</strong> 32개 평가 설정에서 CellGemma는 48.9%, 평균 반응 기준선은 32.7%를 기록했다. <a href="https://storage.googleapis.com/deepmind-media/gemma/cellgemma-report.pdf#page=7">Figure 3a</a>의 수치를 사용해 다시 그렸다.</small></figcaption>
+  <figcaption><small><strong>Pearson Δ 비교.</strong> 32개 평가 설정에서 CellGemma는 48.9%, 평균 반응 기준선은 32.7%를 기록했다. <a href="https://storage.googleapis.com/deepmind-media/gemma/cellgemma-report.pdf#page=8">Figure 3a</a>의 수치를 사용해 다시 그렸다.</small></figcaption>
 </figure>
 
-Pearson Δ는 관측한 발현 변화와 예측한 발현 변화가 얼마나 비슷한지 비교한다. **Normalized recovery**는 이 점수를 무변화 예측(0%)과 실험 반복 간 일치도로 추정한 상한(100%) 사이에 놓는다. 따라서 48.9%는 유전자의 절반을 맞혔다는 뜻과 다르다. 이 비교에서 CellGemma는 기준선보다 **16.2%p** 높았다. 연구진은 전체 유전자의 순위 분별력을 보는 ROC-AUC에서는 다른 방법들이 더 높은 값을 보였다고 보고했다. [기술 보고서 Figure 3a](https://storage.googleapis.com/deepmind-media/gemma/cellgemma-report.pdf#page=7) · [Corollary Labs 해설](https://corollary-labs.com/cellgemma)
+### 무엇을 학습에서 빼고 평가했나
+
+약물, 유전적 교란, 사이토카인, 임상 치료를 다루는 10개 데이터셋에서 총 **32개 평가 설정**을 만들었다. 예를 들어 이미 학습한 약물과 세포주의 **새 조합**을 예측하는 것과, 약물 **자체가 처음**인 경우를 예측하는 것은 다른 문제다. 연구진은 이 둘을 별도 분할로 평가했다. [Figure 2b](https://storage.googleapis.com/deepmind-media/gemma/cellgemma-report.pdf#page=7) · [분할 설계 §M.2.3](https://storage.googleapis.com/deepmind-media/gemma/cellgemma-report.pdf#page=32)
+
+| 평가 분할 | 학습에서 제외한 조건 | 설정 수 |
+| --- | --- | ---: |
+| Unseen perturbation × context | 자극과 세포 맥락의 특정 조합. 각 요소는 다른 조합에서 관측 | 6 |
+| Unseen context | 세포주나 세포 유형 전체, 또는 같은 임상 연구 내 일부 세포 | 6 |
+| Unseen donor | 학습에 포함되지 않은 공여자의 세포 | 2 |
+| Unseen study | 임상 코호트 전체. TISCH2의 9개 외부 코호트를 한 평가 설정으로 묶음 | 1 |
+| Unseen perturbagen | 개별 약물, 사이토카인 또는 유전자 교란 자체 | 11 |
+| Unseen mechanism | 같은 작용기전(MoA)에 속한 약물 계열 전체 | 3 |
+| Unseen gene pair | 유전자 두 개의 조합. 구성 유전자 중 학습에서 본 것이 2개, 1개, 0개인 조건을 각각 평가 | 3 |
+
+여러 데이터셋을 한 모델에 사용했기 때문에, 한 데이터셋에서 제외한 조건이 다른 데이터셋의 학습에 들어가면 성능을 과대평가할 수 있다. 보고서는 이런 누출을 줄이기 위해 같은 유형의 데이터셋 사이에서 평가 대상을 맞췄다. 데이터셋과 분할별 Pearson Δ는 보충표에 따로 공개돼 있다. [분할 설계 §M.2.3](https://storage.googleapis.com/deepmind-media/gemma/cellgemma-report.pdf#page=32) · [Table A.9](https://storage.googleapis.com/deepmind-media/gemma/cellgemma-report.pdf#page=66)
+
+### 주요 baseline과 점수
+
+**Pearson Δ**는 관측값과 예측값이 각각 대조군에서 얼마나 변했는지 계산한 뒤, 그 변화 패턴의 상관관계를 본다. **Normalized recovery**는 설정별 무처리 대조군 점수를 0%, 관측 세포를 두 그룹으로 나눠 얻은 경험적 일치도를 100%로 두고 환산한다. 이렇게 환산한 점수는 각 방법이 평가 가능한 설정에서 평균한다. **Benchmark Score**는 원시 Pearson Δ를 32개 설정 전체에서 평균하고, 해당 방법을 적용할 수 없는 설정에는 0을 준다. [기술 보고서 §2.2](https://storage.googleapis.com/deepmind-media/gemma/cellgemma-report.pdf#page=6) · [Figure 1b](https://storage.googleapis.com/deepmind-media/gemma/cellgemma-report.pdf#page=3)
+
+| 방법 | 평가 설정 | Normalized recovery | Benchmark Score |
+| --- | ---: | ---: | ---: |
+| **CellGemma** | **32/32** | **48.9%** | **0.426** |
+| Mean shift | 32/32 | 32.7% | 0.285 |
+| Rhaister | 13/32 | 42.9% | 0.148 |
+| TxPert | 30/32 | 30.8% | 0.250 |
+| STATE-SE 600M | 11/32 | 26.9% | 0.082 |
+| Tx1-3B | 11/32 | 26.7% | 0.081 |
+| GEARS | 16/32 | 25.9% | 0.114 |
+| MLP | 30/32 | 20.5% | 0.164 |
+| C2S-Scale 27B | 32/32 | 16.2% | 0.137 |
+| scGPT | 16/32 | 12.8% | 0.054 |
+
+**Mean shift**는 학습 데이터에서 관측한 집단 평균 변화를 대조군 발현에 더하는 기준선이다. 전체 32개 설정에서 CellGemma는 이 기준선보다 **16.2%p** 높았다. **Rhaister**의 42.9%는 적용 가능한 13개 설정의 평균이다. 그 13개를 동일하게 비교하면 **CellGemma 50.5%, Rhaister 42.9%, Mean shift 37.5%**였다. 유전자 순위의 분별력을 보는 ROC-AUC에서는 방법 간 순위가 달라졌으므로, 이 비교는 발현 변화 패턴을 보는 Pearson Δ에 한정해서 읽어야 한다. [Figure 3a와 본문](https://storage.googleapis.com/deepmind-media/gemma/cellgemma-report.pdf#page=8) · [Table A.9](https://storage.googleapis.com/deepmind-media/gemma/cellgemma-report.pdf#page=66)
 
 ## 실험 결과가 보여준 범위
 
