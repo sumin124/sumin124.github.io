@@ -44,9 +44,26 @@ tags: [perturbation]
 
 ## 학습 데이터
 
-**Continued pretraining (CPT)**에서는 약 **4억 4,500만 개**의 cell sentence를 사용했다. 주요 출처는 CZ CELLxGENE와 Human Cell Atlas, scBaseCount이며, 유전자 기능에 대한 지식 자료인 WikiCrow도 함께 사용했다. 이 단계는 다양한 세포 상태에서 유전자 토큰과 발현 패턴을 학습하는 데 쓰였다. [기술 보고서 Figure M.1b](https://storage.googleapis.com/deepmind-media/gemma/cellgemma-report.pdf#page=24)
+**Continued pretraining (CPT)**에서는 단일세포 아틀라스에서 유전자 토큰과 발현 패턴을 학습했다. Figure A.1에 따르면 원천 세포 **445.7M**개에서 사전학습 예시 **245.1M**개를 만들었다. 유전자 기능 자료인 WikiCrow도 보조 입력으로 사용했으며, 아래 두 아틀라스의 세포 수와는 집계 단위가 다르다. [기술 보고서 Figure M.1b](https://storage.googleapis.com/deepmind-media/gemma/cellgemma-report.pdf#page=24) · [Figure A.1](https://storage.googleapis.com/deepmind-media/gemma/cellgemma-report.pdf#page=48)
 
-**Supervised fine-tuning (SFT)**에서는 약 **1억 1,800만 개**의 프로필을 사용했다. 10개 perturbation 데이터셋에는 약물, 유전적 교란, 사이토카인 자극, 임상 종양 코호트가 포함됐다. 보고서가 제시한 전체 학습 규모는 약 **5억 6,400만 개**의 단일세포 및 벌크 전사체 프로필이다. 암 세포주와 면역세포에 데이터가 집중돼 있어 다른 조직이나 질환으로의 일반화는 별도로 평가할 필요가 있다. [기술 보고서 Figure M.1b](https://storage.googleapis.com/deepmind-media/gemma/cellgemma-report.pdf#page=24) · [데이터 구성](https://storage.googleapis.com/deepmind-media/gemma/cellgemma-report.pdf#page=29)
+**Supervised fine-tuning (SFT)**의 10개 perturbation 데이터셋은 약물, 유전적 교란, 사이토카인, 임상 치료를 다룬다. Figure A.1에 표시된 원천 규모는 **119.4M**, 학습용 예시는 **10.7M**이다. 아래 화살표는 *원천 규모 → 학습용 예시*를 뜻한다. LINCS L1000의 원천 수치는 벌크 프로필이며, 나머지 행의 원천 수치는 단일세포 규모다. M은 백만, k는 천 단위다. [기술 보고서 Figure A.1](https://storage.googleapis.com/deepmind-media/gemma/cellgemma-report.pdf#page=48) · [Table M.4](https://storage.googleapis.com/deepmind-media/gemma/cellgemma-report.pdf#page=31)
+
+| 데이터셋 | 원천 → 학습 예시 | Perturbation 종류 |
+| --- | ---: | --- |
+| CZ CELLxGENE + Human Cell Atlas | 143.4M → 143.4M | 사전학습 아틀라스 · 무처리 참조 |
+| scBaseCount | 302.3M → 101.6M | 사전학습 아틀라스 · 무처리 참조 |
+| Tahoe-100M | 100.6M → 5.8M | 소분자 약물 |
+| LINCS L1000 | 2.0M → 1.1M | 소분자 약물 · 벌크 전사체 |
+| EmeraldBay | 1.8M → 631k | 소분자 약물 |
+| SciPlex 3 | 799k → 143k | 소분자 약물 |
+| Norman Combinatorial CRISPRa | 110k → 21k | 유전자 활성화 |
+| Nadig & Replogle Perturb-seq | 약 2.5M → 71k | 유전자 억제 |
+| Virtual Cell Challenge (H1) | 400k → 61k | 유전자 억제 |
+| Parse 10M PBMC | 9.7M → 2.2M | 사이토카인 자극 |
+| Dong PBMC | 104k → 28k | 사이토카인 자극 |
+| TISCH2 Cohorts | 1.4M → 699k | 임상 암 치료 |
+
+Nadig & Replogle 행은 원문에서 세포주별로 표시한 네 항목의 반올림 수치를 합친 값이다. TISCH2의 규모는 Figure A.1의 집계이며, 코호트 분할은 학습 11개와 별도 평가 9개였다. 암 세포주와 면역세포에 데이터가 집중돼 있어 다른 조직이나 질환으로의 일반화는 별도로 평가할 필요가 있다. [Figure A.1](https://storage.googleapis.com/deepmind-media/gemma/cellgemma-report.pdf#page=48) · [Table A.1](https://storage.googleapis.com/deepmind-media/gemma/cellgemma-report.pdf#page=47)
 
 ## 49% 대 33%를 어떻게 읽을까
 
