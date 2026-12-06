@@ -52,20 +52,7 @@ section: home
         <h2 id="research-title">Research</h2>
         <a href="{{ '/research/' | relative_url }}">View research</a>
       </div>
-      {% assign latest = site.publications | sort: 'date' | reverse %}
-      <ol class="rows research-home-list">
-        {% for paper in latest limit: 3 %}
-          <li class="row">
-            {% if paper.research %}
-              {% assign entry_url = '/research/#' | append: paper.research.id | relative_url %}
-            {% else %}
-              {% assign entry_url = paper.url %}
-            {% endif %}
-            <a class="row-title" href="{{ entry_url | escape }}">{{ paper.title | escape }}</a>
-            <p>{{ paper.label | escape }} {{ paper.date | slice: 0, 4 }}</p>
-          </li>
-        {% endfor %}
-      </ol>
+      {% include publication-list.html limit=3 heading='h3' link_to_research=true %}
       <section class="research-section" aria-labelledby="blog-title">
         <div class="section-heading">
           <h3 id="blog-title">Research blog</h3>

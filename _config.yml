@@ -15,6 +15,7 @@ exclude:
   - paper-note-template.md
   - topic-list.html
   - post-list.html
+  - publication-list.html
 defaults:
   - scope:
       path: ""

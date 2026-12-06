@@ -9,32 +9,4 @@ permalink: /publications/
   <p><a href="{{ site.scholar_url | escape }}">Google Scholar</a></p>
 </header>
 
-{% if site.publications.size > 0 %}
-  {% assign publications = site.publications | sort: 'date' | reverse %}
-  {% assign has_equal_contributors = false %}
-  <ol class="rows publication-list">
-    {% for paper in publications %}
-      <li class="row publication-row">
-        <span class="publication-badge{% if paper.type == 'report' %} publication-badge-report{% endif %}"{% if paper.venue %} title="{{ paper.venue | escape }}"{% endif %}>
-          {{ paper.label | escape }}
-          <time datetime="{{ paper.date | escape }}">{{ paper.date | slice: 0, 4 }}</time>
-        </span>
-        <div class="publication-details">
-          <h2 class="row-title"><a href="{{ paper.url | escape }}">{{ paper.title | escape }}</a></h2>
-          <p>
-            {%- for author in paper.authors -%}
-              {%- if author == site.title -%}<strong>{{ author | escape }}</strong>{%- else -%}{{ author | escape }}{%- endif -%}
-              {%- if paper.equal_contributors contains author -%}
-                <sup aria-label="Equal contribution">*</sup>{%- assign has_equal_contributors = true -%}
-              {%- endif -%}
-              {%- unless forloop.last -%}{{ ', ' }}{%- endunless -%}
-            {%- endfor -%}
-          </p>
-        </div>
-      </li>
-    {% endfor %}
-  </ol>
-  {% if has_equal_contributors %}<p class="publication-note">* Equal contribution</p>{% endif %}
-{% else %}
-  <p class="empty">Selected publications will appear here.</p>
-{% endif %}
+{% include publication-list.html %}
