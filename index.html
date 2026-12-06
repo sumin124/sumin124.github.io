@@ -47,18 +47,48 @@ section: home
       {% endif %}
     </section>
 
-    <section class="profile-research" aria-labelledby="research-title">
-      <div class="section-heading">
-        <h2 id="research-title">Publications</h2>
-      </div>
-      {% include publication-list.html limit=3 heading='h3' link_to_research=true %}
+    <div class="profile-research">
+      <section aria-labelledby="research-title">
+        <div class="section-heading">
+          <h2 id="research-title">Publications</h2>
+        </div>
+        {% include publication-list.html limit=3 heading='h3' link_to_research=true %}
+      </section>
+
+      <section class="research-section" aria-labelledby="education-title">
+        <div class="section-heading">
+          <h2 id="education-title">Education</h2>
+        </div>
+        <ol class="rows">
+          <li class="row publication-row">
+            <p><small>Mar 2023 – Feb 2025</small></p>
+            <div class="publication-details">
+              <h3 class="row-title">Master of Science in Engineering</h3>
+              <p>Department of Engineering, Seoul National University</p>
+              <p><small><strong>Thesis:</strong> Fragment attention transformer for E(3)-equivariant multi-organ toxicity prediction<br>
+                <strong>Advisor:</strong> Prof. Sun Kim</small></p>
+            </div>
+          </li>
+          <li class="row publication-row">
+            <p><small>Mar 2019 – Feb 2023</small></p>
+            <div class="publication-details">
+              <h3 class="row-title">Bachelor of Science in Pharmacy</h3>
+              <p>Department of Pharmacy, Seoul National University</p>
+              <p><small><strong>Thesis:</strong> The Effect of Ultrasound Application on Artificial Membrane and MDCKII Cell Permeability of Carbamazepine and Donepezil<br>
+                <strong>Advisor:</strong> Prof. Suk-Jae Chung</small></p>
+              <p><small>Earlier studies in the Department of Nursing, Seoul National University (Mar 2017 – Feb 2019) · Completed two years</small></p>
+            </div>
+          </li>
+        </ol>
+      </section>
+
       <section class="research-section" aria-labelledby="blog-title">
         <div class="section-heading">
-          <h3 id="blog-title">Research blog</h3>
+          <h2 id="blog-title">Research blog</h2>
           <a href="{{ '/blog/' | relative_url }}">Browse blog</a>
         </div>
         {% include topic-list.html %}
       </section>
-    </section>
+    </div>
   </div>
 </div>
