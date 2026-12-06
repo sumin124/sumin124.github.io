@@ -4,12 +4,19 @@ title: Research
 section: research
 permalink: /research/
 ---
+{% assign publications = site.publications | sort: 'date' | reverse %}
 <header class="page-heading">
   <h1>Research</h1>
+  <nav aria-label="Research papers">
+    {% for paper in publications %}
+      {% if paper.research %}
+        <a href="#{{ paper.research.id | escape }}">{{ paper.research.name | escape }}</a>
+      {% endif %}
+    {% endfor %}
+  </nav>
   <p><a href="{{ '/publications/' | relative_url }}">View publications</a></p>
 </header>
 
-{% assign publications = site.publications | sort: 'date' | reverse %}
 {% for paper in publications %}
   {% if paper.research %}
     {% assign detail = paper.research %}
