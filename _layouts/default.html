@@ -14,6 +14,7 @@
     {% assign section = page.section | default: 'blog' %}
     <nav aria-label="Main navigation">
       <a href="{{ '/' | relative_url }}"{% if section == 'home' %} aria-current="page"{% endif %}>Home</a>
+      <a href="{{ '/research/' | relative_url }}"{% if section == 'research' %} aria-current="page"{% endif %}>Research</a>
       <a href="{{ '/publications/' | relative_url }}"{% if section == 'publications' %} aria-current="page"{% endif %}>Publications</a>
       <a href="{{ '/blog/' | relative_url }}"{% if section == 'blog' %} aria-current="{% if page.url == '/blog/' %}page{% else %}true{% endif %}"{% endif %}>Blog</a>
     </nav>
